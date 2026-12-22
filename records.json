@@ -97,7 +97,7 @@
     },
     {
       "id": "WR-07",
-      "category": "Fastest Full-Seamless Flush 9x9 Door (No Observers)",
+      "category": "Fastest Flush 9x9 Door",
       "door_size": "9x9",
       "metric_type": "fastest",
       "current_wr_value": 80,
@@ -105,9 +105,7 @@
       "current_wr_holder": "AI Seed (MC 26.4)",
       "previous_wr": "186,000 gt (Hi30, GlassBricks, Ralp)",
       "constraints": [
-        "full_flush",
-        "full_seamless",
-        "no_observers"
+        "full_flush"
       ],
       "status": "seeded_wr",
       "redstonesquid_url": "https://redstonesquid.com/records/java/2435-fastest-flush-9x9-door?version=5",
