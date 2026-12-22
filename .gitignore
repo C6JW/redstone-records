@@ -1,0 +1,9 @@
+.cache/
+judge-mod/build/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+work/
+tmp/
+local_judge_report.json

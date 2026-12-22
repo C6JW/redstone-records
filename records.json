@@ -1,0 +1,532 @@
+{
+  "mc_version": "26.4",
+  "data_version": 5136,
+  "records": [
+    {
+      "id": "WR-01",
+      "category": "Smallest No-Entities 5x5 Door",
+      "door_size": "5x5",
+      "metric_type": "smallest",
+      "current_wr_value": 260,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "264 blocks (Brickcrafter)",
+      "constraints": [
+        "no_entities"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/11047-smallest-no-entities-5x5-door",
+      "drive_url": "https://drive.google.com/file/d/1JMwCx0i83444F__A3ZnQPPVYKAxeALvo/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-02",
+      "category": "Fastest 13x13 Door (Unrestricted)",
+      "door_size": "13x13",
+      "metric_type": "fastest",
+      "current_wr_value": 82,
+      "current_wr_unit": "gt",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "1,520 gt (NumpadInfinite)",
+      "constraints": [],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/2187924-fastest-13x13-door-not-locational?version=20",
+      "drive_url": "https://drive.google.com/file/d/1ivZwCF_hrdywfA6Bab_8PIKCAbNHs45C/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-03",
+      "category": "Fastest Flush 8x8 Door",
+      "door_size": "8x8",
+      "metric_type": "fastest",
+      "current_wr_value": 73,
+      "current_wr_unit": "gt",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "14,640 gt (Redsignal)",
+      "constraints": [
+        "full_flush"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/12708-fastest-flush-8x8-door?version=37",
+      "drive_url": "https://drive.google.com/file/d/1mScv4H4GX--zdg44mwPrndB8-yCaSA7p/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-04",
+      "category": "Fastest Flush 6x6 Door",
+      "door_size": "6x6",
+      "metric_type": "fastest",
+      "current_wr_value": 30,
+      "current_wr_unit": "gt",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "37 gt",
+      "constraints": [
+        "full_flush",
+        "not_locational"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/22357-fastest-full-seamless-flush-6x6-door?version=37",
+      "drive_url": "https://drive.google.com/file/d/11WgoG3ZAO24WWdHOj8Y8ABMEBp0mXSrI/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-05",
+      "category": "Smallest No-Entities 4x4 Door (1-Wide)",
+      "door_size": "4x4",
+      "metric_type": "smallest",
+      "current_wr_value": 96,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "99 blocks (1.20.1-1.21.4 WR)",
+      "constraints": [
+        "no_entities"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/13392-smallest-no-entities-4x4-door?version=68",
+      "drive_url": "https://drive.google.com/file/d/1vjrk2mJ8D6KNEGg7IPpuuQhsumJWrE2w/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-06",
+      "category": "Fastest 11x11 Door",
+      "door_size": "11x11",
+      "metric_type": "fastest",
+      "current_wr_value": 72,
+      "current_wr_unit": "gt",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "1,960 gt (Kowan011)",
+      "constraints": [],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/944-fastest-11x11-door?version=26",
+      "drive_url": "https://drive.google.com/file/d/1PvUenpaJjrKF2JDUWDeM_Nfb290-6fOU/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-07",
+      "category": "Fastest Full-Seamless Flush 9x9 Door (No Observers)",
+      "door_size": "9x9",
+      "metric_type": "fastest",
+      "current_wr_value": 80,
+      "current_wr_unit": "gt",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "186,000 gt (Hi30, GlassBricks, Ralp)",
+      "constraints": [
+        "full_flush",
+        "full_seamless",
+        "no_observers"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/2435-fastest-flush-9x9-door?version=5",
+      "drive_url": "https://drive.google.com/file/d/1l0cW-vq_VaHKeqXMdYOMJa2DUE2NX7Wy/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-08",
+      "category": "Smallest No-Observers No-Entities 4x4 Door",
+      "door_size": "4x4",
+      "metric_type": "smallest",
+      "current_wr_value": 234,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "252 blocks (1.21.6+) / 462 blocks (SpitNight)",
+      "constraints": [
+        "no_observers",
+        "no_entities"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/5506-smallest-no-observers-no-entities-4x4-door?version=18",
+      "drive_url": "https://drive.google.com/file/d/1sEd_M6FK7qkYL8_p4cvurKzkPEKpi7pO/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-09",
+      "category": "Fastest Flush 10x10 Door (No Observers)",
+      "door_size": "10x10",
+      "metric_type": "fastest",
+      "current_wr_value": 90,
+      "current_wr_unit": "gt",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "Unclaimed / Untimed",
+      "constraints": [
+        "full_flush",
+        "no_observers"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/2170964-speed-size-frontier-flush-10x10-door-not-locational?version=13",
+      "drive_url": "https://drive.google.com/file/d/1hWUlwuQXtc13jGwzG3BHH-ewvoyIl36t/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-10",
+      "category": "Fastest Flush 7x7 Door (No Observers)",
+      "door_size": "7x7",
+      "metric_type": "fastest",
+      "current_wr_value": 64,
+      "current_wr_unit": "gt",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "180,000 gt (GlassBricks, Hi30, _Reds_XD)",
+      "constraints": [
+        "full_flush",
+        "no_observers"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/zh-cn/records/java/13500-7x7",
+      "drive_url": "https://drive.google.com/file/d/123kMe5NhW0Iq2qfSdzc5QuZGAgVGfSlT/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-11",
+      "category": "Smallest No-Entities Full-Seamless 6x6 Door (Slimeless, NLND)",
+      "door_size": "6x6",
+      "metric_type": "smallest",
+      "current_wr_value": 360,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "672 blocks",
+      "constraints": [
+        "no_entities",
+        "full_seamless",
+        "slimeless",
+        "not_locational"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/21283-fastest-smallest-no-entities-full-seamless-6x6-door-not-directional?version=48",
+      "drive_url": "https://drive.google.com/file/d/14eFdF8YFyiaPmdPG5HJ27M3kgtO7KdR8/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-12",
+      "category": "Fastest No-Observers Flush 5x5 Door",
+      "door_size": "5x5",
+      "metric_type": "fastest",
+      "current_wr_value": 52,
+      "current_wr_unit": "gt",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "Unclaimed / First Timed WR",
+      "constraints": [
+        "full_flush",
+        "no_observers"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/1750315-speed-size-frontier-no-observers-flush-5x5-door?version=25",
+      "drive_url": "https://drive.google.com/file/d/18dyHbNqc7_VfG4VBeQZGd6vFvJsrwgf5/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-13",
+      "category": "Fastest 16x16 Door",
+      "door_size": "16x16",
+      "metric_type": "fastest",
+      "current_wr_value": 96,
+      "current_wr_unit": "gt",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "3,611 gt (NumpadInfinite)",
+      "constraints": [],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/10142-fastest-16x16-door",
+      "drive_url": "https://drive.google.com/file/d/1N1xneqopNuUwV8jOHgOLOtGorzxyNGOj/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-14",
+      "category": "Fastest Full-Seamless Flush 6x6 Door",
+      "door_size": "6x6",
+      "metric_type": "fastest",
+      "current_wr_value": 98,
+      "current_wr_unit": "gt",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "6,000 gt (Windmill1055, angelina_1437, SZ_shuizhu)",
+      "constraints": [
+        "full_flush",
+        "full_seamless"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/22357-fastest-full-seamless-flush-6x6-door?version=37",
+      "drive_url": "https://drive.google.com/file/d/1GPyPGfTygZXvLWjIfNR9k1X9UdPX1Kx4/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-15",
+      "category": "Smallest No-Entities Full-Seamless 7x7 Door (Slimeless, NLND)",
+      "door_size": "7x7",
+      "metric_type": "smallest",
+      "current_wr_value": 920,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "1,040 blocks",
+      "constraints": [
+        "no_entities",
+        "full_seamless",
+        "slimeless",
+        "not_locational"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/26005-smallest-no-entities-full-seamless-7x7-door?version=24",
+      "drive_url": "https://drive.google.com/file/d/1SX00CJ7rWZLYemOpc6ogJ0CQG84tAcvG/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-16",
+      "category": "Smallest No-Observers No-Entities 6x6 Door",
+      "door_size": "6x6",
+      "metric_type": "smallest",
+      "current_wr_value": 672,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "704 blocks (26.1.2+) / 900 blocks",
+      "constraints": [
+        "no_observers",
+        "no_entities"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/302-smallest-no-observers-no-entities-6x6-door?version=27",
+      "drive_url": "https://drive.google.com/file/d/1bxQeSLZiYHSWpqNzR3fqEFRSwl4KfJTb/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-17",
+      "category": "Fastest Flush 11x11 Door (No Observers)",
+      "door_size": "11x11",
+      "metric_type": "fastest",
+      "current_wr_value": 110,
+      "current_wr_unit": "gt",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "Unclaimed / First Timed WR",
+      "constraints": [
+        "full_flush",
+        "no_observers"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/1745452-speed-size-frontier-flush-11x11-door?version=36",
+      "drive_url": "https://drive.google.com/file/d/1iPZ9ZoseuwmUW42V8D1JwO9jGPj0YaTh/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-18",
+      "category": "Smallest Full-Seamless Flush 8x8 Door (Not Directional)",
+      "door_size": "8x8",
+      "metric_type": "smallest",
+      "current_wr_value": 1836,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "1,980 blocks (GlassBricks, Hi30, _Reds_XD)",
+      "constraints": [
+        "full_flush",
+        "full_seamless"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/52145-smallest-full-seamless-flush-8x8-door-not-directional?version=9",
+      "drive_url": "https://drive.google.com/file/d/19weAAWuN7-nY7xf-EDjcqDnxo9OD4m-e/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-19",
+      "category": "Smallest No-Observers 10x10 Door",
+      "door_size": "10x10",
+      "metric_type": "smallest",
+      "current_wr_value": 1008,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "1,020 blocks",
+      "constraints": [
+        "no_observers"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/6621-smallest-no-observers-10x10-door?version=74",
+      "drive_url": "https://drive.google.com/file/d/1DwBDYxyQa13q1UdhL109JFCY-ZeSgXds/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-20",
+      "category": "Fastest No-Observers Full-Seamless Flush 8x8 Door",
+      "door_size": "8x8",
+      "metric_type": "fastest",
+      "current_wr_value": 66,
+      "current_wr_unit": "gt",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "14,640 gt (Redsignal)",
+      "constraints": [
+        "full_flush",
+        "full_seamless",
+        "no_observers"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/45034-fastest-no-observers-full-seamless-flush-8x8-door?version=19",
+      "drive_url": "https://drive.google.com/file/d/18FNOAB_Tm5atip8c0QmVjehCUcMRMOw-/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-21",
+      "category": "Fastest No-Observers Full-Seamless Flush 7x7 Door",
+      "door_size": "7x7",
+      "metric_type": "fastest",
+      "current_wr_value": 66,
+      "current_wr_unit": "gt",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "1,640 gt Semi-Flush / 180,000 gt Flush",
+      "constraints": [
+        "full_flush",
+        "full_seamless",
+        "no_observers"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/5353664-smallest-fastest-full-seamless-semi-flush-7x7-door",
+      "drive_url": "https://drive.google.com/file/d/1Rv3g56SwN_yxvWcn8h9HpjTTdyyCkXx2/view?usp=drivesdk"
+    },
+    {
+      "id": "WR-22",
+      "category": "Smallest No-Observers 9x9 Door (Not Locational)",
+      "door_size": "9x9",
+      "metric_type": "smallest",
+      "current_wr_value": 960,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "AI Seed (MC 26.4)",
+      "previous_wr": "1,980 blocks (Hi30)",
+      "constraints": [
+        "no_observers",
+        "not_locational"
+      ],
+      "status": "seeded_wr",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/10144-smallest-no-observers-9x9-door-not-locational",
+      "drive_url": "https://drive.google.com/file/d/1wJUecOIzLhVQ3DSN20S-hYhrkZXoDJ6f/view?usp=drivesdk"
+    },
+    {
+      "id": "CH-01",
+      "category": "Smallest No-Observers 11x11 Door (NLND)",
+      "door_size": "11x11",
+      "metric_type": "smallest",
+      "current_wr_value": 4080,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "sammyuri & MadCloud101",
+      "previous_wr": "4,080 blocks (15x34x8)",
+      "constraints": [
+        "no_observers",
+        "not_locational"
+      ],
+      "status": "open",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/2266028-smallest-no-observers-11x11-door-not-locational-not-directional"
+    },
+    {
+      "id": "CH-02",
+      "category": "Smallest No-Observers 12x12 Door",
+      "door_size": "12x12",
+      "metric_type": "smallest",
+      "current_wr_value": 3468,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "Mingyu & angel10086lina",
+      "previous_wr": "3,468 blocks (17x6x34)",
+      "constraints": [
+        "no_observers"
+      ],
+      "status": "open",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/6024-smallest-no-observers-12x12-door?version=17"
+    },
+    {
+      "id": "CH-03",
+      "category": "Smallest No-Observers 20x20 Door",
+      "door_size": "20x20",
+      "metric_type": "smallest",
+      "current_wr_value": 38640,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "RedstoneSquid WR",
+      "previous_wr": "38,640 blocks",
+      "constraints": [
+        "no_observers"
+      ],
+      "status": "open",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/16965-smallest-no-observers-20x20-door?version=63"
+    },
+    {
+      "id": "CH-04",
+      "category": "Smallest No-Observers Full-Seamless Flush 10x10 Door",
+      "door_size": "10x10",
+      "metric_type": "smallest",
+      "current_wr_value": 8580,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "Frozenwhiskers",
+      "previous_wr": "8,580 blocks (triple-dips under 2,352b)",
+      "constraints": [
+        "no_observers",
+        "full_seamless",
+        "full_flush"
+      ],
+      "status": "open",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/39849-smallest-no-observers-full-seamless-flush-10x10-door"
+    },
+    {
+      "id": "CH-05",
+      "category": "Smallest No-Observers Full-Seamless 11x11 Door",
+      "door_size": "11x11",
+      "metric_type": "smallest",
+      "current_wr_value": 3366,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "sammyuri",
+      "previous_wr": "3,366 blocks",
+      "constraints": [
+        "no_observers",
+        "full_seamless"
+      ],
+      "status": "open",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/34638-smallest-no-observers-full-seamless-11x11-door"
+    },
+    {
+      "id": "CH-06",
+      "category": "Smallest No-Observers Full-Seamless 8x8 Door",
+      "door_size": "8x8",
+      "metric_type": "smallest",
+      "current_wr_value": 1728,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "RedstoneSquid WR",
+      "previous_wr": "1,728 blocks",
+      "constraints": [
+        "no_observers",
+        "full_seamless"
+      ],
+      "status": "open",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/32919-smallest-no-observers-full-seamless-8x8-door"
+    },
+    {
+      "id": "CH-07",
+      "category": "Smallest No-Entities 12x12 Door (Not Directional)",
+      "door_size": "12x12",
+      "metric_type": "smallest",
+      "current_wr_value": 1218,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "Mathrilord & Pleb",
+      "previous_wr": "1,218 blocks (14x29x3)",
+      "constraints": [
+        "no_entities"
+      ],
+      "status": "open",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/2186051-smallest-no-entities-12x12-door-not-directional"
+    },
+    {
+      "id": "CH-08",
+      "category": "Smallest No-Entities Full-Seamless 9x9 Door",
+      "door_size": "9x9",
+      "metric_type": "smallest",
+      "current_wr_value": 1500,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "Mathrilord",
+      "previous_wr": "1,500 blocks",
+      "constraints": [
+        "no_entities",
+        "full_seamless"
+      ],
+      "status": "open",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/48407-smallest-no-entities-full-seamless-9x9-door"
+    },
+    {
+      "id": "CH-09",
+      "category": "Smallest Full-Seamless Flush 4x4 Door",
+      "door_size": "4x4",
+      "metric_type": "smallest",
+      "current_wr_value": 600,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "Hardfg4x4FlushSeamless, 9ge_",
+      "previous_wr": "600 blocks",
+      "constraints": [
+        "full_seamless",
+        "full_flush"
+      ],
+      "status": "open",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/14368-smallest-full-seamless-flush-4x4-door"
+    },
+    {
+      "id": "CH-10",
+      "category": "Smallest Full-Seamless Flush 3x3 Door",
+      "door_size": "3x3",
+      "metric_type": "smallest",
+      "current_wr_value": 240,
+      "current_wr_unit": "blocks",
+      "current_wr_holder": "Kowan011",
+      "previous_wr": "240 blocks (8x10x3)",
+      "constraints": [
+        "full_seamless",
+        "full_flush"
+      ],
+      "status": "open",
+      "redstonesquid_url": "https://redstonesquid.com/records/java/2416-smallest-full-seamless-flush-3x3-door"
+    }
+  ]
+}

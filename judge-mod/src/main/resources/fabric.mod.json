@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "wrjudge",
+  "version": "1.0.0",
+  "name": "Redstone World Records Judge",
+  "description": "Headless tick-exact Minecraft 26.4 judge for redstone piston door world records.",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "wrjudge.WrJudgeMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=26.4",
+    "fabric-lifecycle-events-v1": "*"
+  }
+}
