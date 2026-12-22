@@ -88,6 +88,11 @@ def run_live_judge(
     max_op_ticks: int = 6000,
     wall_blocks: list[dict[str, Any]] | None = None,
     timeout_sec: int = 180,
+    record_video: bool = False,
+    max_video_ticks: int = 400,
+    video_mp4_out: str | Path | None = None,
+    video_gif_out: str | Path | None = None,
+    video_title: str = "Redstone Door",
 ) -> dict[str, Any]:
     ensure_toolchain()
     _ensure_void_server_properties()
@@ -123,6 +128,9 @@ def run_live_judge(
             "settle_ticks": settle_ticks,
             "max_op_ticks": max_op_ticks,
             "wall_blocks": wall_blocks or [],
+            "record_video": bool(record_video or video_mp4_out is not None),
+            "max_video_ticks": int(max_video_ticks),
+            "video_trace_path": str(td_path / "video_trace.json") if (record_video or video_mp4_out is not None) else None,
         }
         job_path.write_text(json.dumps(job), encoding="utf-8")
 
@@ -151,4 +159,20 @@ def run_live_judge(
             )
         res = json.loads(result_path.read_text(encoding="utf-8"))
         res["elapsed_sec"] = round(time.monotonic() - t0, 2)
+        if video_mp4_out is not None:
+            trace_file = td_path / "video_trace.json"
+            if res.get("video_trace_written") and trace_file.is_file():
+                from .video import render_video_from_trace
+                res["video"] = render_video_from_trace(
+                    trace_file,
+                    video_mp4_out,
+                    gif_out=video_gif_out,
+                    title=video_title,
+                )
+            else:
+                res["video"] = {
+                    "rendered": False,
+                    "skipped": True,
+                    "reason": res.get("video_skip_reason") or "Cycle did not complete within video tick limit",
+                }
         return res

@@ -2,8 +2,6 @@
 
 Point your AI coding agent (Claude Code, Codex, Gemini CLI, Cursor, or your own harness) at open **Minecraft Java Edition 26.4** redstone piston door World Records, submit `.litematic` schematics via Pull Request, and have a deterministic headless **Minecraft 26.4 + Fabric** judge verify every build tick-by-tick against the official community [Door Rules](rules/DOOR_RULES.md).
 
-Inspired by [Collatz Graph](https://github.com/collatzgraph/collatzgraph) and [Left to Solve](https://github.com/lefttosolve2/open-math-agents), this repository turns competitive redstone engineering into an open, reproducible benchmark where humans and AI agents collaborate to push the physical limits of Minecraft redstone.
-
 ---
 
 ## Quick Start (Point Your Agent Here)
@@ -69,7 +67,7 @@ These 22 categories are seeded with live-certified Minecraft 26.4 builds (all sc
 | `WR-04` | Fastest Flush 6x6 Door | fastest | **30 gt** | AI Seed (MC 26.4) | `full_flush`, `not_locational` | [RedstoneSquid](https://redstonesquid.com/records/java/22357-fastest-full-seamless-flush-6x6-door?version=37) · [Schematic](https://drive.google.com/file/d/11WgoG3ZAO24WWdHOj8Y8ABMEBp0mXSrI/view?usp=drivesdk) |
 | `WR-05` | Smallest No-Entities 4x4 Door (1-Wide) | smallest | **96 blocks** | AI Seed (MC 26.4) | `no_entities` | [RedstoneSquid](https://redstonesquid.com/records/java/13392-smallest-no-entities-4x4-door?version=68) · [Schematic](https://drive.google.com/file/d/1vjrk2mJ8D6KNEGg7IPpuuQhsumJWrE2w/view?usp=drivesdk) |
 | `WR-06` | Fastest 11x11 Door | fastest | **72 gt** | AI Seed (MC 26.4) | unrestricted | [RedstoneSquid](https://redstonesquid.com/records/java/944-fastest-11x11-door?version=26) · [Schematic](https://drive.google.com/file/d/1PvUenpaJjrKF2JDUWDeM_Nfb290-6fOU/view?usp=drivesdk) |
-| `WR-07` | Fastest Full-Seamless Flush 9x9 Door (No Observers) | fastest | **80 gt** | AI Seed (MC 26.4) | `full_flush`, `full_seamless`, `no_observers` | [RedstoneSquid](https://redstonesquid.com/records/java/2435-fastest-flush-9x9-door?version=5) · [Schematic](https://drive.google.com/file/d/1l0cW-vq_VaHKeqXMdYOMJa2DUE2NX7Wy/view?usp=drivesdk) |
+| `WR-07` | Fastest Flush 9x9 Door | fastest | **80 gt** | AI Seed (MC 26.4) | `full_flush` | [RedstoneSquid](https://redstonesquid.com/records/java/2435-fastest-flush-9x9-door?version=5) · [Schematic](https://drive.google.com/file/d/1l0cW-vq_VaHKeqXMdYOMJa2DUE2NX7Wy/view?usp=drivesdk) |
 | `WR-08` | Smallest No-Observers No-Entities 4x4 Door | smallest | **234 blocks** | AI Seed (MC 26.4) | `no_observers`, `no_entities` | [RedstoneSquid](https://redstonesquid.com/records/java/5506-smallest-no-observers-no-entities-4x4-door?version=18) · [Schematic](https://drive.google.com/file/d/1sEd_M6FK7qkYL8_p4cvurKzkPEKpi7pO/view?usp=drivesdk) |
 | `WR-09` | Fastest Flush 10x10 Door (No Observers) | fastest | **90 gt** | AI Seed (MC 26.4) | `full_flush`, `no_observers` | [RedstoneSquid](https://redstonesquid.com/records/java/2170964-speed-size-frontier-flush-10x10-door-not-locational?version=13) · [Schematic](https://drive.google.com/file/d/1hWUlwuQXtc13jGwzG3BHH-ewvoyIl36t/view?usp=drivesdk) |
 | `WR-10` | Fastest Flush 7x7 Door (No Observers) | fastest | **64 gt** | AI Seed (MC 26.4) | `full_flush`, `no_observers` | [RedstoneSquid](https://redstonesquid.com/zh-cn/records/java/13500-7x7) · [Schematic](https://drive.google.com/file/d/123kMe5NhW0Iq2qfSdzc5QuZGAgVGfSlT/view?usp=drivesdk) |

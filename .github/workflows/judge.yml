@@ -38,6 +38,9 @@ jobs:
           restore-keys: |
             mc-26.4-fabric-0.20.1-fapi-0.169.4-
 
+      - name: Install Video Renderer Dependency (Pillow)
+        run: python3 -m pip install --quiet pillow
+
       - name: Bootstrap MC 26.4 Fabric Judge
         run: bash scripts/setup.sh
 
@@ -50,8 +53,18 @@ jobs:
             --head "${{ github.event.pull_request.head.sha }}" \
             --cycles 3 \
             --max-ticks 6000 \
+            --video-dir judge-videos \
+            --max-video-ticks 400 \
             --markdown-out judge-report.md
           cat judge-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Open/Close Preview Videos
+        if: always() && hashFiles('judge-videos/**') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: door-open-close-videos
+          path: judge-videos/
+          retention-days: 30
 
       - name: Post Judge Report on PR
         if: always() && hashFiles('judge-report.md') != ''

@@ -113,6 +113,8 @@ def judge_submission_dir(
     records_map: dict[str, dict[str, Any]],
     cycles: int = 3,
     max_ticks: int = 6000,
+    video_dir: Path | None = None,
+    max_video_ticks: int = 400,
 ) -> dict[str, Any]:
     rel = str(sub_dir.relative_to(ROOT)) if sub_dir.is_relative_to(ROOT) else str(sub_dir)
     manifest, record, errors = validate_manifest(sub_dir, records_map)
@@ -122,6 +124,13 @@ def judge_submission_dir(
     schem_path = sub_dir / manifest["schematic"]
     schem = load_from_zip(schem_path) if schem_path.suffix.lower() == ".zip" else load_litematic(schem_path)
 
+    mp4_out = None
+    gif_out = None
+    if video_dir is not None:
+        slug = f"{record['id']}_{sub_dir.name}"
+        mp4_out = video_dir / f"{slug}.mp4"
+        gif_out = video_dir / f"{slug}.gif"
+
     live = run_live_judge(
         schem,
         opening=manifest["opening"],
@@ -130,6 +139,11 @@ def judge_submission_dir(
         modes=manifest.get("modes"),
         cycles=cycles,
         max_op_ticks=max_ticks,
+        record_video=video_dir is not None,
+        max_video_ticks=max_video_ticks,
+        video_mp4_out=mp4_out,
+        video_gif_out=gif_out,
+        video_title=f"{record['id']} — {record['category']}",
     )
     verdict = evaluate_submission(record, schem.static_audit, live)
     return {
@@ -167,6 +181,19 @@ def render_markdown(results: list[dict[str, Any]], path_errors: list[str]) -> st
                 f"- **Beats Record:** `{d['beats_record']}`  \n"
                 f"- **Elapsed:** `{r['live'].get('elapsed_sec', '?')} s`"
             )
+            vid = r["live"].get("video")
+            if isinstance(vid, dict):
+                if vid.get("rendered"):
+                    mp4_name = Path(vid["mp4"]).name
+                    mb = vid.get("mp4_bytes", 0) / 1024.0
+                    lines.append(
+                        f"- **Open/Close Video:** Rendered `{mp4_name}` "
+                        f"({vid.get('active_ticks', '?')} active gt / {vid.get('duration_sec', '?')} s, {mb:.0f} KB) "
+                        f"— available in workflow artifacts"
+                    )
+                else:
+                    reason = vid.get("reason") or vid.get("error") or "Skipped"
+                    lines.append(f"- **Open/Close Video:** Skipped ({reason})")
             lines.append("")
             lines.append("| Mode | Pass | Open (gt) | Close (gt) | Cumulative BBox | Dropped Items | Flush Violations |")
             lines.append("|---|---:|---:|---:|---|---:|---:|")
@@ -194,6 +221,8 @@ def main() -> int:
     ap.add_argument("--submission", action="append", help="Explicit submission directory to judge")
     ap.add_argument("--cycles", type=int, default=3)
     ap.add_argument("--max-ticks", type=int, default=6000)
+    ap.add_argument("--video-dir", help="Optional directory to render open/close MP4+GIF previews")
+    ap.add_argument("--max-video-ticks", type=int, default=400, help="Skip video if Cycle 1 exceeds this many active gt (default: 400 = 20s)")
     ap.add_argument("--markdown-out", help="Optional file path for Markdown summary")
     args = ap.parse_args()
 
@@ -209,7 +238,18 @@ def main() -> int:
     else:
         raise SystemExit("Provide either --submission <dir> or --base <sha> --head <sha>")
 
-    results = [judge_submission_dir(sd, records_map, cycles=args.cycles, max_ticks=args.max_ticks) for sd in sub_dirs]
+    vdir = Path(args.video_dir).resolve() if args.video_dir else None
+    results = [
+        judge_submission_dir(
+            sd,
+            records_map,
+            cycles=args.cycles,
+            max_ticks=args.max_ticks,
+            video_dir=vdir,
+            max_video_ticks=args.max_video_ticks,
+        )
+        for sd in sub_dirs
+    ]
     md = render_markdown(results, path_errors)
     print(md)
     if args.markdown_out:

@@ -106,6 +106,22 @@ public class WrJudgeMod implements ModInitializer {
     private List<JsonObject> modeResults = new ArrayList<>();
     private List<String> errors = new ArrayList<>();
 
+    // Cycle-1 video trace capture (headless open/close preview)
+    private boolean recordVideo = false;
+    private int maxVideoTicks = 400;
+    private Path videoTracePath = null;
+    private boolean videoRecording = false;
+    private boolean videoAborted = false;
+    private boolean videoWritten = false;
+    private String videoSkipReason = null;
+    private int videoActiveTicks = 0;
+    private int videoHoldTicks = 0;
+    private final Map<String, Integer> videoPaletteIndex = new LinkedHashMap<>();
+    private final List<String> videoPalette = new ArrayList<>();
+    private final List<int[]> videoInitial = new ArrayList<>();
+    private final List<JsonObject> videoFrames = new ArrayList<>();
+    private final List<int[]> currentTickChanges = new ArrayList<>();
+
     @Override
     public void onInitialize() {
         String jobPathStr = System.getProperty("wrjudge.job");
@@ -168,6 +184,10 @@ public class WrJudgeMod implements ModInitializer {
             cycles = job.has("cycles") ? job.get("cycles").getAsInt() : 3;
             settleTicks = job.has("settle_ticks") ? job.get("settle_ticks").getAsInt() : 40;
             maxOpTicks = job.has("max_op_ticks") ? job.get("max_op_ticks").getAsInt() : 6000;
+            recordVideo = job.has("record_video") && job.get("record_video").getAsBoolean();
+            maxVideoTicks = job.has("max_video_ticks") ? job.get("max_video_ticks").getAsInt() : 400;
+            videoTracePath = (job.has("video_trace_path") && !job.get("video_trace_path").isJsonNull())
+                    ? Path.of(job.get("video_trace_path").getAsString()) : null;
 
             modes.clear();
             for (JsonElement el : job.getAsJsonArray("modes")) {
@@ -269,6 +289,9 @@ public class WrJudgeMod implements ModInitializer {
                     opsInCycle = 0;
                     opIsOpen = !startedOpen;
                     cycleResults = new ArrayList<>();
+                    if (recordVideo && modeIdx == 0 && videoTracePath != null) {
+                        startVideoCapture(level);
+                    }
                     phase = Phase.TRIGGER_OP;
                 }
                 return;
@@ -276,6 +299,9 @@ public class WrJudgeMod implements ModInitializer {
 
             if (phase == Phase.WATCH_OP) {
                 long elapsed = gt - opStartTick;
+                if (videoRecording && !videoAborted) {
+                    currentTickChanges.clear();
+                }
                 boolean changed = scanDiffsAndUpdateBbox(level, gt);
                 if (changed) {
                     lastChangeTick = gt;
@@ -293,6 +319,9 @@ public class WrJudgeMod implements ModInitializer {
 
                 boolean settled = (gt - lastChangeTick) >= settleTicks;
                 boolean timedOut = elapsed >= maxOpTicks;
+                if (videoRecording && !videoAborted) {
+                    recordVideoTick(elapsed, targetOk, changed, gt);
+                }
 
                 if ((targetOk && settled) || timedOut) {
                     JsonObject cr = new JsonObject();
@@ -322,6 +351,9 @@ public class WrJudgeMod implements ModInitializer {
                     opIsOpen = !opIsOpen;
                     opsInCycle++;
                     if (opsInCycle >= 2) {
+                        if (videoRecording && modeIdx == 0 && cycleIdx == 0) {
+                            finishVideoCapture();
+                        }
                         opsInCycle = 0;
                         cycleIdx++;
                         if (cycleIdx >= cycles) {
@@ -549,6 +581,13 @@ public class WrJudgeMod implements ModInitializer {
                         prevStates.put(key, cur);
                         if (isInHallway(x - baseX, y - baseY, z - baseZ)) {
                             lastVisibleChangeTick = gt;
+                        }
+                        if (videoRecording && !videoAborted && phase == Phase.WATCH_OP) {
+                            int pid = videoPaletteId(cur);
+                            int prevPid = prev == null ? 0 : videoPaletteId(prev);
+                            if (pid != prevPid) {
+                                currentTickChanges.add(new int[]{x - baseX, y - baseY, z - baseZ, pid});
+                            }
                         }
                     }
                     if (!cur.isAir()) {
@@ -825,6 +864,129 @@ public class WrJudgeMod implements ModInitializer {
         return arr;
     }
 
+    private int videoPaletteId(BlockState st) {
+        if (st == null || st.isAir()) return 0;
+        String name = BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath();
+        boolean lit = false;
+        if (st.hasProperty(BlockStateProperties.POWER) && st.getValue(BlockStateProperties.POWER) > 0) lit = true;
+        else if (st.hasProperty(BlockStateProperties.POWERED) && st.getValue(BlockStateProperties.POWERED)) lit = true;
+        else if (st.hasProperty(BlockStateProperties.LIT) && st.getValue(BlockStateProperties.LIT)) lit = true;
+        String key = lit ? (name + "_on") : name;
+        return videoPaletteIndex.computeIfAbsent(key, k -> {
+            int idx = videoPalette.size();
+            videoPalette.add(k);
+            return idx;
+        });
+    }
+
+    private void startVideoCapture(ServerLevel level) {
+        videoPaletteIndex.clear();
+        videoPalette.clear();
+        videoInitial.clear();
+        videoFrames.clear();
+        videoPaletteIndex.put("air", 0);
+        videoPalette.add("air");
+        videoRecording = true;
+        videoAborted = false;
+        videoWritten = false;
+        videoSkipReason = null;
+        videoActiveTicks = 0;
+        videoHoldTicks = 0;
+
+        int baseX = ox, baseY = oy, baseZ = oz;
+        for (int x = scanMinX; x <= scanMaxX; x++) {
+            for (int y = scanMinY; y <= scanMaxY; y++) {
+                for (int z = scanMinZ; z <= scanMaxZ; z++) {
+                    BlockState st = level.getBlockState(new BlockPos(x, y, z));
+                    int pid = videoPaletteId(st);
+                    if (pid != 0) {
+                        videoInitial.add(new int[]{x - baseX, y - baseY, z - baseZ, pid});
+                    }
+                }
+            }
+        }
+    }
+
+    private void recordVideoTick(long elapsed, boolean targetOk, boolean changed, long gt) {
+        long idle = gt - lastChangeTick;
+        if (targetOk && idle > 12) {
+            return; // Trim long settle tail after brief hold
+        }
+        if (targetOk && idle > 0) {
+            videoHoldTicks++;
+        } else {
+            videoActiveTicks++;
+        }
+        if (videoActiveTicks > maxVideoTicks) {
+            videoAborted = true;
+            videoRecording = false;
+            videoFrames.clear();
+            videoInitial.clear();
+            videoSkipReason = String.format(Locale.ROOT,
+                    "Cycle exceeded %d gt (%.1f s) video limit", maxVideoTicks, maxVideoTicks / 20.0);
+            LOGGER.info("[wrjudge] Video capture skipped: {}", videoSkipReason);
+            return;
+        }
+        JsonObject fr = new JsonObject();
+        fr.addProperty("op", opIsOpen ? "open" : "close");
+        fr.addProperty("op_gt", elapsed);
+        fr.addProperty("settled", targetOk && idle > 0);
+        JsonArray ch = new JsonArray();
+        for (int[] c : currentTickChanges) {
+            JsonArray e = new JsonArray();
+            e.add(c[0]); e.add(c[1]); e.add(c[2]); e.add(c[3]);
+            ch.add(e);
+        }
+        fr.add("c", ch);
+        videoFrames.add(fr);
+    }
+
+    private void finishVideoCapture() {
+        videoRecording = false;
+        if (videoAborted || videoTracePath == null) return;
+        try {
+            JsonObject trace = new JsonObject();
+            trace.add("dimensions", toJsonArr(dimX, dimY, dimZ));
+            JsonObject opObj = new JsonObject();
+            opObj.add("min", toJsonArr(openMinX, openMinY, openMinZ));
+            opObj.add("max", toJsonArr(openMaxX, openMaxY, openMaxZ));
+            trace.add("opening", opObj);
+            trace.addProperty("initial_state", startedOpen ? "open" : "closed");
+            trace.addProperty("active_ticks", videoActiveTicks);
+            trace.addProperty("frame_count", videoFrames.size());
+
+            JsonArray pal = new JsonArray();
+            for (String s : videoPalette) pal.add(s);
+            trace.add("palette", pal);
+
+            JsonArray initArr = new JsonArray();
+            for (int[] b : videoInitial) {
+                JsonArray e = new JsonArray();
+                e.add(b[0]); e.add(b[1]); e.add(b[2]); e.add(b[3]);
+                initArr.add(e);
+            }
+            trace.add("initial", initArr);
+
+            JsonArray fArr = new JsonArray();
+            for (JsonObject fr : videoFrames) fArr.add(fr);
+            trace.add("frames", fArr);
+
+            if (videoTracePath.getParent() != null) {
+                Files.createDirectories(videoTracePath.getParent());
+            }
+            Files.writeString(videoTracePath, GSON.toJson(trace), StandardCharsets.UTF_8);
+            videoWritten = true;
+            LOGGER.info("[wrjudge] Wrote video trace ({} frames, {} active gt) to {}",
+                    videoFrames.size(), videoActiveTicks, videoTracePath);
+        } catch (Exception e) {
+            LOGGER.error("[wrjudge] Failed writing video trace: {}", e.getMessage(), e);
+            videoSkipReason = "Failed writing video trace: " + e.getMessage();
+        } finally {
+            videoFrames.clear();
+            videoInitial.clear();
+        }
+    }
+
     private void finishAndHalt(MinecraftServer server) {
         phase = Phase.DONE;
         active = false;
@@ -838,6 +1000,10 @@ public class WrJudgeMod implements ModInitializer {
             JsonArray eArr = new JsonArray();
             for (String e : errors) eArr.add(e);
             out.add("errors", eArr);
+            out.addProperty("video_trace_written", videoWritten);
+            if (videoSkipReason != null) {
+                out.addProperty("video_skip_reason", videoSkipReason);
+            }
 
             if (resultPath.getParent() != null) {
                 Files.createDirectories(resultPath.getParent());
