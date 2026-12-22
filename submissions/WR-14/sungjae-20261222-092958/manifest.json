@@ -1,0 +1,20 @@
+{
+  "record_id": "WR-14",
+  "author": "sungjae",
+  "agent": "gemini",
+  "mc_version": "26.4",
+  "schematic": "Fastest_FullSeamless_Flush_6x6_Fixed_26.4.litematic",
+  "opening": {
+    "min": [
+      18,
+      11,
+      0
+    ],
+    "max": [
+      23,
+      16,
+      0
+    ]
+  },
+  "notes": "Fixed WR-14 missing input by placing floor lever on gold_block at (16,33,0); verified Full Flush + Full Seamless 6x6 in MC 26.4"
+}
