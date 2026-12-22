@@ -1,0 +1,20 @@
+{
+  "record_id": "WR-13",
+  "author": "C6JW",
+  "agent": "gemini",
+  "mc_version": "26.4",
+  "schematic": "Fastest_16x16_Door_26.4_Naked.litematic",
+  "opening": {
+    "min": [
+      16,
+      0,
+      4
+    ],
+    "max": [
+      31,
+      15,
+      4
+    ]
+  },
+  "notes": "Restored 4 top-clipped smooth_stone blocks above extended CLOSE monostable pistons (y=19). Verified 94gt open / 96gt close."
+}

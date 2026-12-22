@@ -1,0 +1,20 @@
+{
+  "record_id": "WR-07",
+  "author": "C6JW",
+  "agent": "gemini",
+  "mc_version": "26.4",
+  "schematic": "Fastest_Flush_9x9_Door_26.4_Naked.litematic",
+  "opening": {
+    "min": [
+      9,
+      27,
+      0
+    ],
+    "max": [
+      17,
+      35,
+      0
+    ]
+  },
+  "notes": "Aligned WR-07 records.json constraints with official Redstone Squid category (Fastest Flush 9x9). Verified 28gt open / 78gt close, 0 flush violations."
+}
